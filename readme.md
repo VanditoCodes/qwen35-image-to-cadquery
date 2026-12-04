@@ -49,7 +49,7 @@ For the final SFT vs RL comparison, evaluation was performed on the 100 samples 
 
 The IoU values below were computed using a voxel IoU evaluator, mean and median are evaluated over samples for which the evaluation completed successfully. 
 
-The same evaluator was used to compute the reward for RL.
+The same evaluator was used to compute the reward for RL. The voxel IoU script (`best_iou.py`) is not my own and can't be shared, so it isn't included in this repository.
 
 ### SFT Baseline
 
@@ -115,6 +115,26 @@ The RL model also generated 5 geometries which were failing with the earlier SFT
 ![SFT vs RL B-Rep IoU comparison](comparison.png)
 
 The graph shows the B-Rep IoU for all 100 test samples, sorted by the SFT IoU. Failed or non-evaluable samples are assigned an IoU of 0.
+
+### Examples
+
+![Test inputs and RL model outputs](examples.png)
+
+Test-set input images (top) and the RL model's output, rendered from its generated CadQuery code (bottom).
+
+## How to run
+
+```bash
+pip install -r requirements.txt
+```
+
+- `cadquery_qwen3.5_train.ipynb`: SFT with LoRA
+- `qwen35_4b_RL.ipynb`: GRPO starting from the SFT checkpoint
+- `cadquery_qwen3.5_eval.ipynb`: evaluation on the test subset
+
+The RL and evaluation notebooks import a voxel IoU function from `best_iou.py` - not a part of this repo at the moment. 
+
+The notebooks load and save checkpoints from Google Drive and the Hugging Face Hub; change these paths to your own.
 
 ## Future Work
 
